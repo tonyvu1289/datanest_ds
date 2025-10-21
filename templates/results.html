@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forecast Results</title>
+</head>
+<body>
+    <h1>Forecast Results</h1>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        <a href="/">← Back</a>
+    {% else %}
+        <h2>Item ID: {{ results.item_id }}</h2>
+        
+        <table border="1">
+            <tr>
+                <th>Shop ID</th>
+                <th>Predicted Sales</th>
+            </tr>
+            {% for pred in results.predictions %}
+            <tr>
+                <td>{{ pred.shop_id }}</td>
+                <td>{{ pred.item_cnt_month }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        <p><a href="/">← Back</a></p>
+    {% endif %}
+</body>
+</html>
